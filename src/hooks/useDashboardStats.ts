@@ -24,6 +24,8 @@ export interface HouseBalance {
   expectedRent: number;
   paidAmount: number;
   balance: number;
+  /** Cumulative unpaid rent from occupancy through the selected month (never negative). */
+  totalOutstanding: number;
   status: 'paid' | 'partial' | 'unpaid';
   tenantId: string | null;
   tenantName: string | null;
@@ -116,6 +118,7 @@ export const useDashboardStats = (month?: string) => {
             expectedRent: arrears?.totalExpected ?? 0,
             paidAmount: arrears?.totalPaid ?? 0,
             balance: Math.max(0, arrears?.arrears ?? 0),
+            totalOutstanding: Math.max(0, arrears?.arrears ?? 0),
             status: arrears?.status ?? 'paid',
             tenantId: tenant?.id || null,
             tenantName: tenant?.name || null,
@@ -136,6 +139,7 @@ export const useDashboardStats = (month?: string) => {
           expectedRent: monthEntry?.expectedRent ?? 0,
           paidAmount: monthEntry?.paidAmount ?? 0,
           balance: monthEntry?.balance ?? 0,
+          totalOutstanding: Math.max(0, arrears?.arrears ?? 0),
           status: monthEntry?.status ?? 'paid',
           tenantId: tenant?.id || null,
           tenantName: tenant?.name || null,

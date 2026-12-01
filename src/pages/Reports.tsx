@@ -688,6 +688,7 @@ const Reports = () => {
                         <td>${formatCurrency(item.expectedRent)}</td>
                         <td>${formatCurrency(item.paidAmount)}</td>
                         <td style="color:#dc2626;font-weight:600">${formatCurrency(item.balance)}</td>
+                        <td style="color:#dc2626;font-weight:600">${formatCurrency(item.totalOutstanding)}</td>
                         <td>${item.status}</td>
                       </tr>
                     `).join('');
@@ -707,7 +708,7 @@ const Reports = () => {
                         <thead><tr>
                           <th>Tenant</th><th>House No.</th>
                           ${selectedProperty === 'all' ? '<th>Property</th>' : ''}
-                          <th>Phone</th><th>Expected</th><th>Paid</th><th>Outstanding</th><th>Status</th>
+                          <th>Phone</th><th>Expected</th><th>Paid</th><th>Outstanding</th><th>Total Outstanding</th><th>Status</th>
                         </tr></thead>
                         <tbody>${rows}</tbody>
                       </table>
@@ -735,6 +736,7 @@ const Reports = () => {
                       <TableHead>Expected</TableHead>
                       <TableHead>Paid</TableHead>
                       <TableHead>Outstanding</TableHead>
+                      <TableHead>Total Outstanding</TableHead>
                       <TableHead>Status</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -753,6 +755,9 @@ const Reports = () => {
                         <TableCell className="text-success">{formatCurrency(item.paidAmount)}</TableCell>
                         <TableCell className="text-destructive font-medium">
                           {formatCurrency(item.balance)}
+                        </TableCell>
+                        <TableCell className="text-destructive font-semibold">
+                          {formatCurrency(item.totalOutstanding)}
                         </TableCell>
                         <TableCell>
                           <StatusBadge status={item.status} />
